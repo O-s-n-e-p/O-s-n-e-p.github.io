@@ -1999,17 +1999,17 @@ color: #fff;
 /* Window title */
 
 .title-bar-text {
-    color: #000;
-
+    color: #ffffff;
+    font-size: 13px;
     letter-spacing: 0;
     line-height: 15px;
 
     padding-top: 6px;
 
-    text-shadow:
+    /* text-shadow:
         0 0 10px #fff,
         0 0 10px #fff,
-        0 0 10px #fff;
+        0 0 10px #fff; */
 }
 
 
