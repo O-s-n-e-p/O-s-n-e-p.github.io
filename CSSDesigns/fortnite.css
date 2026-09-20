@@ -26,11 +26,11 @@ body, *{
     transform: scale(1.03);
 }
 #mainHeader {
-    background-image: url("../images/fortnite_banner.png");
+    background-image: url("../images/gaming/fortnitebr/fortnite_banner.png");
     background-size: cover
 }
 #navigationMenu, #mainContent {
-    background-image:  url(../images/1Gkqf3X.jpeg);
+    background-image:  url("../images/gaming/fortnitebr/1Gkqf3X.jpeg");
     background-size: cover
 
 }

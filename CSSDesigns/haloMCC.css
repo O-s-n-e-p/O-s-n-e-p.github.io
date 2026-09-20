@@ -35,17 +35,17 @@ color: #FFD43B;
 transform: scale(1.03);
 }
 body #mainHeader{
-    background-image: url("../images/halo_banner.png");
+    background-image: url("../images/gaming/haloMCC/halo_banner.png");
     background-size: cover;
 }
 body #mainContent {
     background:rgba(39,39,39,.5);
 }
 body #navigationMenu  {
-    background-image: url("../images/halo_back.png");
+    background-image: url("../images/gaming/haloMCC/halo_back.png");
     background-size: cover;
 }
 body .navbar-titles {
-    background-image: url("../images/halo_button.png");
+    background-image: url("../images/gaming/haloMCC/halo_button.png");
     background-size: cover;
 }

@@ -37,9 +37,6 @@ document.addEventListener("click", (event) => {
         if (theme === "classic") {
             document.body.classList.add("classic-theme");
         }
-        else if (theme === "winter") {
-            document.body.classList.add("winter-theme");
-        }
         else if (theme === "vista") {
             document.body.classList.add("vista-theme");
         }
