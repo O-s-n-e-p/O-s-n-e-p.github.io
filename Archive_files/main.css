@@ -1,16 +1,13 @@
 body,h1,h2,h3{font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif,Arial,Helvetica,sans-serif}
 h1,h2,h3,h4,p{margin:0}
 
-#logo:hover{filter:brightness(80%);transition-duration:.4s}
-#logo,#logo:hover{transition-duration:.4s}
+
 #mainContent,#navigationMenu{box-shadow:rgba(0,0,0,.4) 0 14px 28px,rgba(0,0,0,.4) 0 0px 0px}
 #mainContent{overflow-y:auto;overflow-x:hidden}
 
 .glass-borders,.nav-categories{outline:rgba(28,49,39,.5) solid 1px}
-::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}
-::-webkit-input-placeholder{color:inherit;opacity:.54}
-::-webkit-search-decoration{-webkit-appearance:none}
-::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
+
+
 .text-underline,a:hover{text-decoration:underline}
 #navigationMenu,h1,h2,h3{border-right:0px solid #4b4b4b;border-left:0px solid #4b4b4b}
 ::after,::before{text-decoration:inherit;vertical-align:inherit}
@@ -35,7 +32,6 @@ a{color:#da3c3c;text-decoration:none}
 
 
 
-#mainHeader,.header-logo-text{display:flex;align-items:center}
 
 
 
@@ -64,21 +60,8 @@ section h1,
 
 
 
-.website-spacers{height:0px}
-#mainHeader{
-    border-right:1px solid #4e4e4e;
-    border-left:1px solid #4e4e4e;
-    border-top:0px solid #4e4e4e;
-    border-radius:6px 6px 0 0;
-    padding:0px 10px 0px 30px;
-    box-shadow:rgba(0,0,0,.3) 0 14px 28px,rgba(0,0,0,.3) 0 10px 10px;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    z-index:10}
-.header-title{color:#fff;display:block;font-size:30px;margin:-8px 0 -5px}
 
-#logo{max-width:70px;margin-right:15px;margin-left:5px}
-#logo:hover{transform:rotate(4deg)}
+
 .header-motto{color:#c9c9c9;margin-left:5px;font-size:13px}
 .toggle-buttons-divs{display:none;align-items:center;justify-content:center;padding-right:20px}
 .toggle-buttons-divs span{color:#e9e9e9;margin-right:8px}
@@ -108,7 +91,6 @@ section h1,
 .nav-active,.nav-inactive{border:1px solid #0f0f0f;border-radius:5px;color:#eee;display:flex;align-items:center;margin:auto auto 1px;width:93%;font-size:12.5px;position:relative}
 #navigationMenu div,.gallery-containers a{align-items:center;display:flex}
 
-/* .nav-active{background:linear-gradient(to bottom,rgba(255,255,255,.25) 0,rgba(255,117,117,.2) 20%,rgba(92,92,92,.2) 40%,rgba(100,0,0,.3) 40%,rgba(255,43,43,.9) 100%)!important;color:#ff5757;transform:scale(1.03)} */
 
 .nav-inactive{background:linear-gradient(to bottom,rgba(255,255,255,.25) 0,rgba(117,117,117,.15) 20%,rgba(92,92,92,.15) 60%,rgba(0,0,0,.3) 60%,rgba(41,41,41,.3) 100%)}
 .nav-inactive:hover{background:linear-gradient(to bottom,rgba(255,255,255,.25) 0,rgba(117,117,117,.2) 20%,rgba(92,92,92,.2) 50%,rgba(43,43,43,.3) 50%,rgba(161,161,161,.3) 100%);transform:scale(1.03)}
@@ -127,9 +109,7 @@ section h1,
     width:"100%"}
 
 
-#mainHeader{
-    margin-top: 18px;
-}
+
 
 
 
@@ -178,7 +158,7 @@ section h1,
 
 
 
-@media (max-width:650px),(max-height:915px) and (max-width:650px){.header-motto,.website-spacers{display:none}#websiteContainer{top:0;bottom:0;left:0;right:0;margin:0}#mainHeader{border-top:none;border-radius:0;padding:5px 10px 5px 13px;position:fixed;top:0;width:100%}#logo{width:28px;margin-right:8px;margin-left:0}.header-title{font-size:13px}.toggle-buttons-divs{display:block}#navigationMenu{position:absolute;border-bottom-left-radius:0;height:calc(100vh - 61px);z-index:10;display:none}#mainContent{border-bottom-right-radius:0;height:calc(100vh - 57px)}}
+@media (max-width:650px),(max-height:915px) and (max-width:650px){.header-motto,#websiteContainer{top:0;bottom:0;left:0;right:0;margin:0}.toggle-buttons-divs{display:block}#navigationMenu{position:absolute;border-bottom-left-radius:0;height:calc(100vh - 61px);z-index:10;display:none}#mainContent{border-bottom-right-radius:0;height:calc(100vh - 57px)}}
 
 
 @media (max-width:641px){h1{font-size:16px}h2,h3{font-size:14px}}
@@ -228,15 +208,6 @@ section h1,
 
     transition: transform .2s;
 }
-
-
-/* .gallery-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-
-    border-radius: 6px;
-} */
 
 .gallery-item img:hover {
     transform: scale(1.03);
@@ -1195,11 +1166,6 @@ body.classic-theme .nav-active {
     color:#ff5757;
     transform:scale(1.03);
 }
-body.classic-theme #mainHeader{
-    /* Default */
-    background-color:rgba(0,0,0);
-    background:linear-gradient(180deg,rgba(172,172,172,.9) 0,rgba(71,71,71,.9) 20%,rgba(19,19,19,.9) 40%,rgba(7,7,7,.93) 100%);
-}
 body.classic-theme #navigationMenu {
     /* Default */
     background:transparent;
@@ -1285,11 +1251,6 @@ body.vista-theme .nav-active {
     background-image: url("../images/HelveticaAquaAero1.png");
     background-size: cover;
 }
-body.vista-theme #mainHeader{
-    background-image: url("../images/vista_banner1.jpg");
-    background-size: cover;
-}
-
 body.vista-theme #mainContent {
     background-image: url("../images/vista_back.png");
     background-size: cover;
