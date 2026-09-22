@@ -54,7 +54,7 @@ a{color:#da3c3c;text-decoration:none}
 .glass-borders,
 section h1,
 .styled-containers.styled-containers-spaced.aero-borders {
-    max-width:1800px;
+    max-width:none;
     box-sizing:border-box;
 }
 
@@ -106,7 +106,9 @@ section h1,
     color:#dadada;
     padding:10px 10px 8px 8px;
     height:724px;
-    width:"100%"}
+    width:100%;
+
+}
 
 
 
