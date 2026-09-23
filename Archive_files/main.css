@@ -193,31 +193,26 @@ section h1,
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
+    gap: 12px;;
 }
 
 .gallery-item {
-    margin: 0;
+    margin: 6px;
+    
     text-align: center;
 }
 
 .gallery-item img {
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
-
-    border-radius: 6px;
-
-    transition: transform .2s;
-}
-
-.gallery-item img:hover {
-    transform: scale(1.03);
+    object-fit: contain;
+    border-radius: 2px;
 }
 
 .gallery-item figcaption {
     margin-top: 8px;
     font-size: 14px;
+    font-style: oblique;
     color: white;
 }
 
