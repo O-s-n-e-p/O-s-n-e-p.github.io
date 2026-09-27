@@ -9,6 +9,12 @@ class Taskbar extends HTMLElement {
                 </button>
 
                 <div id="taskbar-programs">
+                    <button id="cursorButton" class="taskbar-icon">
+                        <img src="./Archive_files/schedule_icon.png" alt="">
+                    </button>
+                </div>
+                
+                <div id="taskbar-programs">
                     <button id="scheduleButton" class="taskbar-icon">
                         <img src="./Archive_files/schedule_icon.png" alt="">
                     </button>
@@ -290,15 +296,15 @@ customElements.define("schedule-text", Schedule);
 
 
 
-// Theme Panel
-class ThemePanel extends HTMLElement {
+// Wallpaper Panel
+class WallpaperPanel extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/theme_panel.html")
+        fetch("/Shared_btwn_pages_html/wallpaper_panel.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
 }
-customElements.define("theme-panel", ThemePanel);
+customElements.define("wallpaper-panel", WallpaperPanel);
 
 
 

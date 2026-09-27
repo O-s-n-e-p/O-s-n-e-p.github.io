@@ -1,13 +1,13 @@
 // ========================================
-// THEME PANEL
+// Wallpaper PANEL
 // ========================================
 
 document.addEventListener("click", (event) => {
 
     const startButton = event.target.closest("#start-button");
-    const themePanel = document.getElementById("theme-panel");
+    const wallpaperPanel = document.getElementById("wallpaper-panel");
 
-    if (!themePanel) return;
+    if (!wallpaperPanel) return;
 
 
     // Start button clicked
@@ -15,41 +15,41 @@ document.addEventListener("click", (event) => {
 
         event.stopPropagation();
 
-        themePanel.classList.toggle("open");
+        wallpaperPanel.classList.toggle("open");
 
         return;
     }
 
 
-    // Theme option clicked
-    const themeOption = event.target.closest(".theme-option");
+    // wallpaper option clicked
+    const wallpaperOption = event.target.closest(".wallpaper-option");
 
-    if (themeOption) {
-        const oldTheme = localStorage.getItem("theme");
-        const theme = themeOption.dataset.theme;
+    if (wallpaperOption) {
+        const oldWallpaper = localStorage.getItem("wallpaper");
+        const wallpaper = wallpaperOption.dataset.wallpaper;
 
-        console.log("Selected theme:", theme);
-        localStorage.setItem("theme", theme);
+        console.log("Selected wallpaper:", wallpaper);
+        localStorage.setItem("wallpaper", wallpaper);
         
 
         
 
-        if (theme === "classic") {
-            document.body.classList.add("classic-theme");
+        if (wallpaper === "classic") {
+            document.body.classList.add("classic-wallpaper");
         }
-        else if (theme === "vista") {
-            document.body.classList.add("vista-theme");
+        else if (wallpaper === "vista") {
+            document.body.classList.add("vista-wallpaper");
         }
-        if(oldTheme !== theme) {
-            document.body.classList.remove(oldTheme+"-theme");
+        if(oldWallpaper !== wallpaper) {
+            document.body.classList.remove(oldWallpaper+"-wallpaper");
         }
         return;
     }
 
     // Click anywhere outside the panel
-    if (!themePanel.contains(event.target)) {
+    if (!wallpaperPanel.contains(event.target)) {
 
-        themePanel.classList.remove("open");
+        wallpaperPanel.classList.remove("open");
 
     }
 

@@ -797,6 +797,7 @@ section h1,
 #taskbar-programs{
     display:flex;
     gap:20px;
+    margin-left:20px;
 }
 
 .taskbar-icon{
@@ -874,6 +875,12 @@ section h1,
 
 
 
+#mouse-panel {
+    position: fixed;
+    left: 200px;
+    bottom: 33px;
+    width: 220px;
+}
 
 
 
@@ -885,12 +892,11 @@ section h1,
 
 
 
-
-#theme-panel {
+#wallpaper-panel {
     position: fixed;
     left: 2px;
     bottom: 33px;
-    width: 300px;
+    width: 220px;
 
     background:
         linear-gradient(
@@ -919,7 +925,7 @@ section h1,
 
 /* Panel is open */
 
-#theme-panel.open {
+#wallpaper-panel.open {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -929,7 +935,7 @@ section h1,
 
 /* Header */
 
-.theme-panel-header {
+.wallpaper-panel-header {
     color: white;
     font-size: 16px;
     font-weight: bold;
@@ -940,9 +946,9 @@ section h1,
 }
 
 
-/* Theme buttons */
+/* wallpaper buttons */
 
-.theme-option {
+.wallpaper-option {
     width: 100%;
     height: 45px;
     display: flex;
@@ -968,7 +974,7 @@ section h1,
 
 /* Hover */
 
-.theme-option:hover {
+.wallpaper-option:hover {
     animation: rgbBorder 1s linear infinite;
     
 }
@@ -1039,12 +1045,12 @@ section h1,
 
 /* Text */
 
-.theme-option strong {
+.wallpaper-option strong {
     display: block;
     font-size: 14px;
 }
 
-.theme-option small {
+.wallpaper-option small {
     display: block;
     margin-top: 2px;
     opacity: .65;
@@ -1094,31 +1100,7 @@ section h1,
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-body.classic-theme {
-    background-image: url("../images/wallpapers/classic.png");
-
-
-
-
-    --w7-font: 9pt "Segoe UI", "SegoeUI", sans-serif;
-
+:root {
     /* Window */
     --w7-window-border: #000000b3;
     --w7-window-radius: 6px;
@@ -1140,11 +1122,14 @@ body.classic-theme {
         rgba(255, 255, 255, 0)
     );
 }
-body.classic-theme,
-body.classic-theme *{
+
+body, body *{
     cursor: url("../images/cur_files/classic.cur"), auto;
 }
-body.classic-theme #vista-taskbar {
+
+
+
+#vista-taskbar {
     background: linear-gradient(
         to bottom,
         rgba(170,165,200,.55) 0%,
@@ -1153,32 +1138,31 @@ body.classic-theme #vista-taskbar {
         rgba(48,48,62,.90) 100%
     );
 }
-body.classic-theme #start-button img {
+#start-button img {
     content: url("../images/start_icons/nobackstart.png");
     height: 37px;
     width: 37px;
 }
-body.classic-theme .nav-active {
+.nav-active {
     background:linear-gradient(to bottom,rgba(255,255,255,.25) 0,rgba(255,117,117,.2) 20%,rgba(92,92,92,.2) 40%,rgba(100,0,0,.3) 40%,rgba(255,43,43,.9) 100%)!important;
     color:#ff5757;
     transform:scale(1.03);
 }
-body.classic-theme #navigationMenu {
+#navigationMenu {
     /* Default */
     background:transparent;
 }
-body.classic-theme #mainContent {
+#mainContent {
     /* Default */
     background:transparent;
 }
-body.classic-theme .navbar-titles {
+.navbar-titles {
     /* Default */
     background:linear-gradient(to bottom,#fff 0,rgba(129,129,129,.75) 3%,rgba(56,56,56,.75) 50%,rgba(27,27,27,.75) 50%);
 }
 
 
 
-    
 
 
 
@@ -1189,93 +1173,12 @@ body.classic-theme .navbar-titles {
 
 
 
+body.classic-wallpaper {
+    background-image: url("../images/wallpapers/classic.png");
+}
 
-
-
-
-
-
-
-body.vista-theme {
+body.vista-wallpaper {
     background-image: url("../images/wallpapers/windowsvista_background.png");
-
-
-
-
-    /* Window */
-    --w7-font: 9pt "Segoe UI", "SegoeUI", sans-serif;
-
-    --w7-window-border: rgba(55, 115, 190, 0.95);
-    --w7-window-radius: 6px;
-
-    --w7-window-blue: linear-gradient(
-        to bottom,
-        rgba(120, 175, 225, 0.95) 0%,
-        rgba(75, 140, 205, 0.90) 12%,
-        rgba(55, 120, 190, 0.92) 50%,
-        rgba(40, 95, 165, 0.95) 100%
-    );
-
-    /* Window controls */
-    --w7-control-border: rgba(45, 100, 175, 0.85);
-    --w7-control-radius: 5px;
-
-    --w7-control-bg: linear-gradient(
-        to bottom,
-        rgba(210, 235, 255, 0.85) 0%,
-        rgba(125, 180, 230, 0.85) 45%,
-        rgba(70, 135, 200, 0.90) 50%,
-        rgba(45, 105, 175, 0.90) 100%
-    );
-    
-}
-body.vista-theme,
-body.vista-theme *{
-    cursor: url("../images/cur_files/win_vista.cur"), auto;
-}
-body.vista-theme #vista-taskbar {
-    background-image: url("../images/taskbar_textures/vista_taskbar.png");
-    background-repeat: repeat-x;   /* Tile horizontally */
-    background-size: auto 100%;    /* Match the taskbar height */
-    background-position: center;
-}
-body.vista-theme #start-button img {
-    content: url("../images/start_icons/fortnite_start.png");
-    height: 37px;
-    width: 37px;
-}
-body.vista-theme .nav-active {
-    background-image: url("../images/HelveticaAquaAero1.png");
-    background-size: cover;
-}
-body.vista-theme #mainContent {
-    background-image: url("../images/vista_back.png");
-    background-size: cover;
-}
-
-body.vista-theme #navigationMenu  {
-    background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(220, 240, 255, 0.18) 15%,
-    rgba(130, 190, 235, 0.12) 35%,
-    rgba(60, 140, 205, 0.16) 60%,
-    rgba(20, 80, 145, 0.28) 100%
-) !important;
-
-color: #fff;
-text-shadow: 0 1px 2px rgba(0, 40, 80, 0.65);
-}
-body.vista-theme .navbar-titles {
-    background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(255, 255, 255, 0.20) 25%,
-    rgba(255, 255, 255, 0.12) 60%,
-    rgba(255, 255, 255, 0.25) 100%
-) !important;
-
-color: #fff;
 }
 
 
