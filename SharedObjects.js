@@ -9,8 +9,8 @@ class Taskbar extends HTMLElement {
                 </button>
 
                 <div id="taskbar-programs">
-                    <button id="cursorButton" class="taskbar-icon">
-                        <img src="./Archive_files/schedule_icon.png" alt="">
+                    <button id="mouseButton" class="taskbar-icon">
+                        <img src="./images/main_100.ico" alt="">
                     </button>
                 </div>
                 
@@ -308,7 +308,15 @@ customElements.define("wallpaper-panel", WallpaperPanel);
 
 
 
-
+// Mouse Panel
+class MousePanel extends HTMLElement {
+    connectedCallback() {
+        fetch("/Shared_btwn_pages_html/mouse_panel.html")
+            .then(res => res.text())
+            .then(html => this.innerHTML = html);
+    }
+}
+customElements.define("mouse-panel", MousePanel);
 
 
 //Button Bar on right side

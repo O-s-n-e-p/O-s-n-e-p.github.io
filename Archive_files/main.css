@@ -797,18 +797,18 @@ section h1,
 #taskbar-programs{
     display:flex;
     gap:20px;
-    margin-left:20px;
+    margin-left:4px;
 }
 
 .taskbar-icon{
     width:44px;
     height:29px;
 
-    background:rgba(255,255,255,.18);
+    background:rgba(46, 103, 129, 0.384);
 
     border:1px solid rgba(255,255,255,.25);
 
-    border-radius:6px;
+    border-radius:1px;
 
 
     transition:.15s;
@@ -875,12 +875,150 @@ section h1,
 
 
 
+
+
+
+
+
+
+
 #mouse-panel {
     position: fixed;
-    left: 200px;
+
+    left: 17px;
     bottom: 33px;
-    width: 220px;
+
+    width: 180px;
+    height: 140px;
+
+    box-sizing: border-box;
+
+    padding: 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.76),
+            rgba(22, 19, 19, 0.46)
+        );
+
+    border: 2px solid rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,.7),
+        inset 0 1px rgba(255,255,255,.3);
+
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+        opacity .15s ease,
+        transform .15s ease,
+        visibility .15s;
 }
+
+#mouse-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+.mouse-grid {
+    width: 155px;
+    height: 50px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+
+    gap: 6px;
+}
+
+
+.mouse-option {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #bebebe 0%,
+            #777 3%,
+            #232323 55%,
+            #000 55%,
+            #161616 98%,
+            #000 100%
+        );
+
+    border: 1px solid rgba(0, 0, 0, .9);
+    border-radius: 5px;
+
+    box-sizing: border-box;
+}
+
+
+.mouse-option img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+.mouse-option:hover {
+    animation: rgbBorder 1s linear infinite;
+
+    transform: scale(1.03);
+}
+
+.mouse-option.selected {
+    border-color: white;
+
+    box-shadow:
+        0 0 5px rgba(255,255,255,.8),
+        inset 0 1px rgba(255,255,255,.5);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -999,19 +1137,7 @@ section h1,
     
 }
 
-.mouse-preview {
-    width: 45px;
-    height: 35px;
 
-    flex-shrink: 0;
-
-    border-radius: 4px;
-
-    border: 0px solid rgba(255,255,255,.4);
-
-    position: absolute;
-    right: 100px;
-}
 
 
 /* Different previews */
@@ -1020,11 +1146,7 @@ section h1,
     background-image: url("../images/wallpapers/classic.png");
     background-size: cover;
 }
-.classic-mouse-preview {
-    background-image: url("../images/cursor_images/classic.PNG");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-}
+
 
 
 
@@ -1036,11 +1158,7 @@ section h1,
     background-image: url("../images/wallpapers/windowsvista_background.png");
     background-size: cover;
 }
-.vista-mouse-preview {
-    background-image: url("../images/cursor_images/vista_cur.png");
-    background-size: 80% 100%;
-    background-repeat: no-repeat;
-}
+
 
 
 /* Text */
@@ -1123,9 +1241,7 @@ section h1,
     );
 }
 
-body, body *{
-    cursor: url("../images/cur_files/classic.cur"), auto;
-}
+
 
 
 
@@ -1192,11 +1308,40 @@ body.vista-wallpaper {
 
 
 
+body.classic-mouse,
+body.classic-mouse * {
+    cursor: url("../images/cur_files/classic.cur"), auto;
+}
 
+body.vista-mouse,
+body.vista-mouse * {
+    cursor: url("../images/cur_files/vista.cur"), auto;
+}
 
+body.christmas-mouse,
+body.christmas-mouse * {
+    cursor: url("../images/cur_files/christmas.cur"), auto;
+}
 
+body.fortnite-mouse,
+body.fortnite-mouse * {
+    cursor: url("../images/cur_files/fortnite.cur"), auto;
+}
 
+body.halo-mouse,
+body.halo-mouse * {
+    cursor: url("../images/cur_files/halo.cur"), auto;
+}
 
+body.minecraft-mouse,
+body.minecraft-mouse * {
+    cursor: url("../images/cur_files/minecraft.cur"), auto;
+}
+
+body.winter-mouse,
+body.winter-mouse * {
+    cursor: url("../images/cur_files/winter.cur"), auto;
+}
 
 
 
@@ -1282,7 +1427,6 @@ body.vista-wallpaper {
 
     font-size: 28px;
 
-    cursor: pointer;
 }
 
 .schedule-close:hover {
