@@ -15,11 +15,7 @@ body, *{
     background-size: auto 100%;    /* Match the taskbar height */
     background-position: center;
 }
-#start-button img {
-    content: url("../images/start_icons/fortnite_start.png");
-    height: 37px;
-    width: 37px;
-}
+
 .nav-active {
     background: linear-gradient(to bottom,rgba(255, 255, 255, 0.30) 0%,rgba(255, 245, 100, 0.25) 20%,rgba(255, 220, 30, 0.30) 40%,rgba(255, 180, 0, 0.45) 40%,rgba(255, 205, 0, 0.95) 100%) !important;
     color: #FFF200;

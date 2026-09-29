@@ -787,9 +787,14 @@ section h1,
     position: relative;
     /* display: flex; */
     /* align-items: center; */
-    left: -16px;
-    top: -17px;
+    left: -24px;
+    top: -29px;
     
+}
+#start-button img {
+    content: url("./logo.png");
+    height: 57px;
+    width: 60px;
 }
 
 
@@ -1254,11 +1259,7 @@ section h1,
         rgba(48,48,62,.90) 100%
     );
 }
-#start-button img {
-    content: url("../images/start_icons/nobackstart.png");
-    height: 37px;
-    width: 37px;
-}
+
 .nav-active {
     background:linear-gradient(to bottom,rgba(255,255,255,.25) 0,rgba(255,117,117,.2) 20%,rgba(92,92,92,.2) 40%,rgba(100,0,0,.3) 40%,rgba(255,43,43,.9) 100%)!important;
     color:#ff5757;

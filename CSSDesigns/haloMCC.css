@@ -16,11 +16,7 @@ body #vista-taskbar {
     background-size: auto 100%;    /* Match the taskbar height */
     background-position: center;
 }
-body #start-button img {
-    content: url("../images/start_icons/halo_start.png");
-    height: 37px;
-    width: 37px;
-}
+
 body .nav-active {
     background: linear-gradient(
     to bottom,
