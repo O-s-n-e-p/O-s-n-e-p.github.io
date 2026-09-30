@@ -1619,29 +1619,6 @@ body.winter-mouse * {
 
 
 
-#button-strip {
-    right: 1499px;
-    bottom: 4px;
-    position: fixed;
-    display: flex;
-    flex-direction: row;
-    z-index: 99999;
-    
-    
-    width: 88px;
-    gap: 11px;
-}
-
-#button-strip img {
-    width: 76px;
-    height: 27px;
-}
-
-
-
-
-
-
 
 
 

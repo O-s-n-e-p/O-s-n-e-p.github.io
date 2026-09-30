@@ -73,10 +73,10 @@ function updateTaskbarClock() {
         timeZone: "America/New_York",
         month: "numeric",
         day: "numeric",
-        year: "numeric"
-    });
+        
+    }) + "/2014";
 
-    document.getElementById("taskbar-time").textContent = time;
+    document.getElementById("taskbar-time").textContent = time + "\u00A0\u00A0 | \u00A0\u00A0" + date;
 }
 
 updateTaskbarClock();

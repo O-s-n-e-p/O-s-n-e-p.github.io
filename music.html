@@ -167,24 +167,132 @@
 <main id="mainContent"
       aria-label="Main Content"
       style="
+        position: relative;
         background-image: url('./images/DOMINQUE.JPG');
         background-size: 100% 100%;
         background-repeat: no-repeat;
       ">
         
         <section>
-          <article class="styled-containers styled-containers-spaced aero-borders">
-                <p>
-                  <br><br><br><br><br><br><br>
-                </p>
+          
+          <div id="webamp-container"
+              style="
+                  position: absolute;
+                  top: 220px;
+                  left: 180px;
+                  
+              ">
+          </div>
+
+              <script type="module">
+                  import Webamp from "./webamp.butterchurn-bundle.min.mjs";
+
+                  const webamp = new Webamp({
+                    zIndex: 999999,
+                      initialTracks: [
+                          {
+                              url: "https://archive.org/download/YOUR_ITEM/YOUR_SONG.mp3",
+                              metaData: {
+                                  artist: "Artist Name",
+                                  title: "Song Title",
+                                  album: "Album Name"
+                              }
+                          },
+                          {
+                              url: "https://archive.org/download/YOUR_ITEM/YOUR_OTHER_SONG.mp3",
+                              metaData: {
+                                  artist: "Artist Name",
+                                  title: "Another Song",
+                                  album: "Album Name"
+                              }
+                          }
+                      ],
+                      
+
+
+                      initialSkin: {
+                          url: "./winamp_skins/Winamp_Vista_Classic.wsz"
+                      },
+
+                      availableSkins: [
+                        {
+                            url: "./winamp_skins/3D-AMP.wsz",
+                            name: "Classic"
+                        },
+                        {
+                            url: "./winamp_skins/diablo_ii.wsz",
+                            name: "Blue"
+                        },
+                        {
+                            url: "./winamp_skins/Orange_Light_by_FasterKittyCat.wsz",
+                            name: "Red"
+                        },
+                        {
+                            url: "./winamp_skins/Stylish_Butt_Women.wsz",
+                            name: "Ahhhhhh"
+                        }
+                      ],
+
+
+
+
+
+
+
+
+                      windowLayout: {
+                                main: {
+                                  position: { top: 0, left: 0 },
+                                  shadeMode: false,
+                                  closed: false,
+                                },
+                                equalizer: {
+                                  position: { top: 0, left: 0 },
+                                  shadeMode: false,
+                                  closed: false,
+                                },
+                                playlist: {
+                                  position: { top: 0, left: 0 },
+                                  shadeMode: false,
+                                  size: { extraHeight: 0, extraWidth: 0 },
+                                  closed: false,
+                                },
+
+                                milkdrop: {
+                                  position: { top: 0, left: 0 },
+                                  closed: false,
+                                  size: {extraHeight: 0, extraWidth: 0}
+                                },
+                              },
+
+
+                  });
+
+                  webamp.renderInto(document.getElementById("webamp-container"));
+                  
+
+                  setTimeout(function() {
+                      const milkdrop = document.querySelector(
+                          "#webamp-container .gen-window.window"
+                      );
+
+                      if (milkdrop) {
+                          const milkdropParent = milkdrop.parentElement;
+
+                          milkdropParent.style.transform = "translate(300px, 0px)";
+                      }
+                  }, 1000);
+              
+              
+              </script>
+
 
                 
-              </article>
+          
 
-          <div class="image-wrapper">
-              <img src="images/42.gif" style="position: absolute; left: 50px; top: -130px; z-index: 10;">
-              <img src="images/graphics-music-930196.gif" style="position: absolute; left: 200px; top: -130px; z-index: 10;">
-            </div>
+          <br><br><br><br><br><br><br><br><br><br><br><br>
+          <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
           <h1>Psyo-...I mean Music</h1>
           <p>I don't listen to music often, I find that it foggs up my brain a ton especially music with vocals - which is kinda why you'll notice that none of my favorite songs have vocals. I mainly listen to music to experience nostalgia or to feel nice and cozy on the inside.</p>
           <div class="glass-borders">
@@ -464,7 +572,7 @@
     <wallpaper-panel></wallpaper-panel>
     <mouse-panel></mouse-panel>
     <schedule-text></schedule-text>
-    <button-bar></button-bar>
+    
 
     <script src="Archive_files/navbar.min.js"></script>
     <script src="WallpaperPanel.JS"></script>
