@@ -1822,6 +1822,47 @@ body.winter-mouse * {
 
 
 
+/* WEBAMP */
+#webamp-container .gen-window.window {
+    width: 380px !important;
+    height: 147px !important;
+
+}
+
+#webamp-container .gen-window .gen-middle {
+    width: 380px !important;
+    min-height: 30px;
+    height: 130px !important;
+}
+#webamp-container #main-window {
+    width: 275px !important;
+    min-width: 275px;
+}
+
+#webamp-container #equalizer-window {
+    width: 275px !important;
+    min-width: 275px;
+}
+
+#webamp-container #playlist-window {
+    width: 380px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
