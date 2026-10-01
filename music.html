@@ -175,7 +175,7 @@
         
         <section>
           
-          <div id="webamp-container"
+          <div id="winamp-container"
               style="
                   position: absolute;
                   top: 200px;
@@ -185,7 +185,7 @@
           </div>
 
               <script type="module">
-                  import Webamp from "./webamp.butterchurn-bundle.min.mjs";
+                  import Webamp from "./webamp.bundle.min.mjs";
 
                   const webamp = new Webamp({
                     zIndex: 999999,
@@ -395,7 +395,7 @@
                       availableSkins: [
                         {
                             url: "./winamp_skins/3D-AMP.wsz",
-                            name: "old"
+                            name: "Retro"
                         },
                         {
                             url: "./winamp_skins/diablo_ii.wsz",
@@ -418,35 +418,11 @@
 
 
 
-                      windowLayout: {
-                                main: {
-                                  position: { top: 0, left: 0 },
-                                  shadeMode: false,
-                                  closed: false,
-                                },
-                                equalizer: {
-                                  position: { top: 0, left: 0 },
-                                  shadeMode: false,
-                                  closed: false,
-                                },
-                                playlist: {
-                                  position: { top: 0, left: 0 },
-                                  shadeMode: false,
-                                  size: { extraHeight: 0, extraWidth: 0 },
-                                  closed: false,
-                                },
-
-                                milkdrop: {
-                                  position: { top: 0, left: 0 },
-                                  closed: false,
-                                  size: {extraHeight: 0, extraWidth: 0}
-                                },
-                              },
+                    
 
 
                   });
-
-                  webamp.renderInto(document.getElementById("webamp-container"));
+                webamp.renderWhenReady(document.getElementById("winamp-container"));
                   
 
                   
@@ -742,7 +718,7 @@
     <schedule-text></schedule-text>
     
 
-    <script src="Archive_files/navbar.min.js"></script>
+    
     <script src="WallpaperPanel.JS"></script>
     <script src="MousePanel.JS"></script>
     <script src="Schedule.JS"></script>
