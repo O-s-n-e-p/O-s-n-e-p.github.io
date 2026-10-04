@@ -174,21 +174,20 @@
       ">
         
         <section>
+            
+            <div id="winamp-container" style="position: absolute;
+            top: 200px;
+            left: 150px;"></div>
+
+            <script src="./webamp.bundle.js"></script>
           
-          <div id="winamp-container"
-              style="
-                  position: absolute;
-                  top: 200px;
-                  left: 150px;
-                  
-              ">
-          </div>
 
               <script type="module">
-                  import Webamp from "./webamp.bundle.min.mjs";
 
                   const webamp = new Webamp({
                     zIndex: 999999,
+                    
+                    
                       initialTracks: [
                           {
                               url: "https://archive.org/download/08-minecraft_202302/01%20-%20Key.mp3",
