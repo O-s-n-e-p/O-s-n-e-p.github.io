@@ -40,18 +40,6 @@ document.addEventListener("click", (event) => {
         else if (mouse === "vista") {
             document.body.classList.add("vista-mouse");
         }
-        else if (mouse === "christmas") {
-            document.body.classList.add("christmas-mouse");
-        }
-        else if (mouse === "fortnite") {
-            document.body.classList.add("fortnite-mouse");
-        }
-        else if (mouse === "halo") {
-            document.body.classList.add("halo-mouse");
-        }
-        else if (mouse === "minecraft") {
-            document.body.classList.add("minecraft-mouse");
-        }
         else if (mouse === "winter") {
             document.body.classList.add("winter-mouse");
         }
