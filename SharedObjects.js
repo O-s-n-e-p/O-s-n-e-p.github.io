@@ -20,6 +20,14 @@ class Taskbar extends HTMLElement {
                     </button>
                 </div>
 
+                <div id="taskbar-programs">
+                    <a href="./wizchan/wizindex.html">
+                        <button id="wizchan" class="taskbar-icon">
+                            <img src="./images/wizhat.png" alt="">
+                        </button>
+                    </a>
+                </div>
+
                 <div id="taskbar-clock">
                     <div id="taskbar-time" class="red-glow">2:11 PM</div>
                 </div>
