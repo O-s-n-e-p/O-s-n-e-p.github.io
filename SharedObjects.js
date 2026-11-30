@@ -28,6 +28,38 @@ class Taskbar extends HTMLElement {
                     </a>
                 </div>
 
+                <div id="taskbar-programs">
+                    <a href="./inky/inky.html">
+                        <button id="dot is" class="taskbar-icon">
+                            <img src="./images/dotisfavcon.ico" alt="">
+                        </button>
+                    </a>
+                </div>
+
+                <div id="taskbar-programs">
+                    <a href="./efields/efields.html">
+                        <button id="efields" class="taskbar-icon">
+                            <img src="./images/efieldsfavcon.png" alt="">
+                        </button>
+                    </a>
+                </div>
+
+                <div id="taskbar-programs">
+                    <a href="./neets/neets.html">
+                        <button id="neets" class="taskbar-icon">
+                            <img src="./images/neetsfavcon.svg" alt="">
+                        </button>
+                    </a>
+                </div>
+
+                <div id="taskbar-programs">
+                    <a href="https://www.youtube.com/@Osnp">
+                        <button id="youtube" class="taskbar-icon">
+                            <img src="./images/youtubefavcon.png" alt="">
+                        </button>
+                    </a>
+                </div>
+
                 <div id="taskbar-clock">
                     <div id="taskbar-time" class="red-glow">2:11 PM</div>
                 </div>
