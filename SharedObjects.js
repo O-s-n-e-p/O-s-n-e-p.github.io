@@ -80,8 +80,30 @@ customElements.define("task-bar", Taskbar);
 class Slider extends HTMLElement {
     connectedCallback() {
         fetch("./Shared_btwn_pages_html/scrollingtext.html")
-            .then(res => res.text())
-            .then(html => this.innerHTML = html);
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("First URL failed: " + res.status);
+                }
+
+                return res.text();
+            })
+            .catch(error => {
+                console.warn(error.message);
+                return fetch("/enclave/Shared_btwn_pages_html/scrollingtext.html")
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error("Fallback URL failed: " + res.status);
+                        }
+
+                        return res.text();
+                    });
+            })
+            .then(html => {
+                this.innerHTML = html;
+            })
+            .catch(error => {
+                console.error("Could not load scrolling text:", error);
+            });
     }
 }
 customElements.define("scrolling-text", Slider);
@@ -137,8 +159,30 @@ customElements.define("schedule-text", Schedule);
 class WallpaperPanel extends HTMLElement {
     connectedCallback() {
         fetch("./Shared_btwn_pages_html/wallpaper_panel.html")
-            .then(res => res.text())
-            .then(html => this.innerHTML = html);
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("First URL failed: " + res.status);
+                }
+
+                return res.text();
+            })
+            .catch(error => {
+                console.warn(error.message);
+                return fetch("/enclave/Shared_btwn_pages_html/wallpaper_panel.html")
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error("Fallback URL failed: " + res.status);
+                        }
+
+                        return res.text();
+                    });
+            })
+            .then(html => {
+                this.innerHTML = html;
+            })
+            .catch(error => {
+                console.error("Could not load scrolling text:", error);
+            });
     }
 }
 customElements.define("wallpaper-panel", WallpaperPanel);
@@ -149,8 +193,30 @@ customElements.define("wallpaper-panel", WallpaperPanel);
 class MousePanel extends HTMLElement {
     connectedCallback() {
         fetch("./Shared_btwn_pages_html/mouse_panel.html")
-            .then(res => res.text())
-            .then(html => this.innerHTML = html);
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("First URL failed: " + res.status);
+                }
+
+                return res.text();
+            })
+            .catch(error => {
+                console.warn(error.message);
+                return fetch("/enclave/Shared_btwn_pages_html/mouse_panel.html")
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error("Fallback URL failed: " + res.status);
+                        }
+
+                        return res.text();
+                    });
+            })
+            .then(html => {
+                this.innerHTML = html;
+            })
+            .catch(error => {
+                console.error("Could not load scrolling text:", error);
+            });
     }
 }
 customElements.define("mouse-panel", MousePanel);

@@ -1,21 +1,8 @@
-const scriptURL = document.currentScript.src;
-const scriptDirectory = new URL(".", scriptURL);
+// Menu sound effects
+const hoverSound = new Audio("audio/navigation_soundfx/Select.mp3");
 
-const hoverSoundURL = new URL(
-    "audio/navigation_soundfx/Select.mp3",
-    scriptDirectory
-);
+const clickSound = new Audio("audio/navigation_soundfx/press.mp3");
 
-const clickSoundURL = new URL(
-    "audio/navigation_soundfx/press.mp3",
-    scriptDirectory
-);
-
-const hoverSound = new Audio(hoverSoundURL.href);
-hoverSound.preload = "auto";
-
-const clickSound = new Audio(clickSoundURL.href);
-clickSound.preload = "auto";
 
 
 
