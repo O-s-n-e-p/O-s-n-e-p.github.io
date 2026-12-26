@@ -89,7 +89,7 @@ class Slider extends HTMLElement {
             })
             .catch(error => {
                 console.warn(error.message);
-                return fetch("/enclave/Shared_btwn_pages_html/scrollingtext.html")
+                return fetch("enclave/Shared_btwn_pages_html/scrollingtext.html")
                     .then(res => {
                         if (!res.ok) {
                             throw new Error("Fallback URL failed: " + res.status);
@@ -168,7 +168,7 @@ class WallpaperPanel extends HTMLElement {
             })
             .catch(error => {
                 console.warn(error.message);
-                return fetch("/enclave/Shared_btwn_pages_html/wallpaper_panel.html")
+                return fetch("enclave/Shared_btwn_pages_html/wallpaper_panel.html")
                     .then(res => {
                         if (!res.ok) {
                             throw new Error("Fallback URL failed: " + res.status);
@@ -202,7 +202,7 @@ class MousePanel extends HTMLElement {
             })
             .catch(error => {
                 console.warn(error.message);
-                return fetch("/enclave/Shared_btwn_pages_html/mouse_panel.html")
+                return fetch("enclave/Shared_btwn_pages_html/mouse_panel.html")
                     .then(res => {
                         if (!res.ok) {
                             throw new Error("Fallback URL failed: " + res.status);
