@@ -2,8 +2,11 @@
 
 
 
-const hoverSoundURL = new URL("audio/navigation_soundfx/Select.mp3", window.location.href);
-const clickSoundURL = new URL("audio/navigation_soundfx/press.mp3", window.location.href);
+const hoverSound = new Audio("audio/navigation_soundfx/Select.mp3");
+hoverSound.preload = "auto";
+
+const clickSound = new Audio("audio/navigation_soundfx/press.mp3");
+clickSound.preload = "auto";
 
 
 hoverSound.volume = 0.3;
