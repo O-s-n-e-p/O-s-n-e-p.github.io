@@ -79,7 +79,7 @@ customElements.define("task-bar", Taskbar);
 // Sliding Text at top
 class Slider extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/scrollingtext.html")
+        fetch("./Shared_btwn_pages_html/scrollingtext.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
@@ -136,7 +136,7 @@ customElements.define("schedule-text", Schedule);
 // Wallpaper Panel
 class WallpaperPanel extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/wallpaper_panel.html")
+        fetch("./Shared_btwn_pages_html/wallpaper_panel.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
@@ -148,7 +148,7 @@ customElements.define("wallpaper-panel", WallpaperPanel);
 // Mouse Panel
 class MousePanel extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/mouse_panel.html")
+        fetch("./Shared_btwn_pages_html/mouse_panel.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
@@ -159,7 +159,7 @@ customElements.define("mouse-panel", MousePanel);
 //Button Bar on right side
 class ButtonBar extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/buttonBar.html")
+        fetch("./Shared_btwn_pages_html/buttonBar.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
@@ -174,7 +174,7 @@ customElements.define("button-bar", ButtonBar);
 //Left GIF area
 class LeftGifs extends HTMLElement {
     connectedCallback() {
-        fetch("/Shared_btwn_pages_html/leftGifArea.html")
+        fetch("./Shared_btwn_pages_html/leftGifArea.html")
             .then(res => res.text())
             .then(html => this.innerHTML = html);
     }
