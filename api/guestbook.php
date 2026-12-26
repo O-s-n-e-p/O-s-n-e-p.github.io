@@ -16,19 +16,12 @@ function sendJson($data, $statusCode = 200)
 }
 
 // Load database credentials from outside the public website directory.
-$dbHost = getenv("GUESTBOOK_DB_HOST");
-$dbName = getenv("GUESTBOOK_DB_NAME");
-$dbUser = getenv("GUESTBOOK_DB_USER");
-$dbPass = getenv("GUESTBOOK_DB_PASS");
+$config = require "/etc/arcadiangrove/guestbook.php";
 
-if (!$dbHost || !$dbName || !$dbUser || !$dbPass) {
-    error_log("Guestbook database configuration is missing.");
-
-    sendJson(
-        ["error" => "The guestbook is temporarily unavailable."],
-        500
-    );
-}
+$dbHost = $config["host"];
+$dbName = $config["database"];
+$dbUser = $config["username"];
+$dbPass = $config["password"];
 
 try {
     $dsn = "mysql:host=" . $dbHost

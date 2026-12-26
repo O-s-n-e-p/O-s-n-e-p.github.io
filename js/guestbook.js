@@ -3,7 +3,7 @@ const guestbookEntries = document.getElementById("guestbook-entries");
 const guestbookStatus = document.getElementById("guestbook-status");
 const formStatus = document.getElementById("guestbook-form-status");
 
-const guestbookApi = "../api/guestbook.php";
+const guestbookApi = "/enclave/api/guestbook.php";
 
 async function loadGuestbook() {
     guestbookStatus.textContent = "Loading guestbook entries...";
