@@ -118,29 +118,137 @@ if (mb_strlen($message, "UTF-8") > 3000) {
     );
 }
 
-// Store the entry using a prepared statement.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Allow only one guestbook entry per hour, globally.
+$lockName = "arcadiangrove_guestbook_submission";
+
 try {
-    $statement = $pdo->prepare(
-        "INSERT INTO guestbook_entries (name, message)
-         VALUES (:name, :message)"
+    $lockStatement = $pdo->prepare(
+        "SELECT GET_LOCK(:lock_name, 5)"
     );
 
-    $statement->execute(
+    $lockStatement->execute(
         [
-            "name" => $name,
-            "message" => $message
+            "lock_name" => $lockName
         ]
     );
 
-    sendJson(
-        ["success" => true],
-        201
-    );
+    $lockAcquired = $lockStatement->fetchColumn();
+
+    if ((int) $lockAcquired !== 1) {
+        sendJson(
+            [
+                "error" => "The guestbook is busy. Please try again."
+            ],
+            503
+        );
+    }
+
+    try {
+        // Check the most recent guestbook entry.
+        $statement = $pdo->query(
+            "SELECT created_at
+             FROM guestbook_entries
+             ORDER BY id DESC
+             LIMIT 1"
+        );
+
+        $latestEntry = $statement->fetch();
+
+        if ($latestEntry !== false) {
+            $lastEntryTime = strtotime(
+                $latestEntry["created_at"] . " UTC"
+            );
+
+            if ($lastEntryTime === false) {
+                sendJson(
+                    [
+                        "error" => "Could not verify the guestbook cooldown."
+                    ],
+                    500
+                );
+            }
+
+            $currentTime = time();
+            $timeSinceLastEntry = $currentTime - $lastEntryTime;
+
+            if ($timeSinceLastEntry < 3600) {
+                $remainingSeconds = 3600 - $timeSinceLastEntry;
+
+                $remainingMinutes = (int) ceil(
+                    $remainingSeconds / 60
+                );
+
+                sendJson(
+                    [
+                        "error" => "Someone has already signed recently. Please try again in about "
+                            . $remainingMinutes
+                            . " minute(s)."
+                    ],
+                    429
+                );
+            }
+        }
+
+        // Insert the entry if the cooldown has expired.
+        $statement = $pdo->prepare(
+            "INSERT INTO guestbook_entries (name, message)
+             VALUES (:name, :message)"
+        );
+
+        $statement->execute(
+            [
+                "name" => $name,
+                "message" => $message
+            ]
+        );
+
+        sendJson(
+            ["success" => true],
+            201
+        );
+    } finally {
+        // Release the lock even if the submission fails.
+        $releaseStatement = $pdo->prepare(
+            "SELECT RELEASE_LOCK(:lock_name)"
+        );
+
+        $releaseStatement->execute(
+            [
+                "lock_name" => $lockName
+            ]
+        );
+    }
 } catch (PDOException $error) {
     error_log("Guestbook entry could not be saved.");
 
     sendJson(
-        ["error" => "Could not save your entry. Please try again."],
+        [
+            "error" => "Could not save your entry. Please try again."
+        ],
         500
     );
 }
+
+
+
+
+
+
