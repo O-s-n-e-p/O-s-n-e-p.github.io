@@ -1303,13 +1303,66 @@ body.winter-mouse * {
 
 
 
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.guestbook-form label {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    font-family: inherit;
+    border: 1px solid #8bbbd0;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #222;
+}
+
+.guestbook-form textarea {
+    resize: vertical;
+}
+
+.guestbook-form button {
+    align-self: flex-start;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: inherit;
+}
 
 
 
 
 
 
+.glow-border {
+    animation: purple-orange-glow 3s ease-in-out infinite;
+    border: 1px solid purple;
+}
 
+@keyframes purple-orange-glow {
+    0% {
+        border-color: purple;
+        box-shadow: 0 0 5px purple, 0 0 10px purple;
+    }
+
+    50% {
+        border-color: orange;
+        box-shadow: 0 0 5px orange, 0 0 15px orange;
+    }
+
+    100% {
+        border-color: purple;
+        box-shadow: 0 0 5px purple, 0 0 10px purple;
+    }
+}
 
 
 
