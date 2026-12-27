@@ -11,12 +11,14 @@ async function loadGuestbook() {
 
     try {
         const response = await fetch(guestbookApi + "?action=list");
-
+        console.log("Guestbook HTTP status:", response.status);
         if (!response.ok) {
             throw new Error("Could not load guestbook entries.");
         }
 
         const entries = await response.json();
+        console.log("Guestbook entries:", entries);
+        console.log("Guestbook entries length:", entries.length);
 
         if (entries.length === 0) {
             guestbookStatus.textContent = "No entries yet";
@@ -49,6 +51,7 @@ async function loadGuestbook() {
             guestbookEntries.appendChild(entryContainer);
         }
     } catch (error) {
+        console.error("Guestbook loading error:", error);
         guestbookStatus.textContent =
             "Unable to load entries. Please try again later.";
     }
