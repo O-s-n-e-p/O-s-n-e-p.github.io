@@ -1,0 +1,89 @@
+
+/* Mobile navigation is disabled on desktop. */
+#mobileNavToggle {
+    display: none;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 700px) {
+
+    /* Stack the sidebar and main content vertically. */
+    .window-body {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Show the mobile menu button. */
+    #mobileNavToggle {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 0 0 8px 0;
+        padding: 10px;
+
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: left;
+
+        color: #ffffff;
+        background: linear-gradient(
+            to bottom,
+            #5588aa,
+            #234c70
+        );
+
+        border: 2px outset #9fc5df;
+        border-radius: 4px;
+
+        cursor: pointer;
+    }
+
+    #mobileNavToggle:active {
+        border-style: inset;
+    }
+
+    /* Hide the existing sidebar until the button is pressed. */
+    #navigationMenu {
+        display: none;
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 0 0 10px 0;
+        padding: 8px;
+
+        background: rgba(15, 30, 50, 0.96);
+        border: 2px outset #789db8;
+        border-radius: 4px;
+
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    /* Display the sidebar when the menu is open. */
+    #navigationMenu.mobile-nav-visible {
+        display: block;
+    }
+
+    /* Give each category some separation. */
+    #navigationMenu .nav-categories {
+        margin-bottom: 10px;
+    }
+
+    /* Make navigation links easier to tap. */
+    #navigationMenu .nav-categories a,
+    #navigationMenu > a {
+        box-sizing: border-box;
+        min-height: 36px;
+        padding: 8px;
+    }
+
+    /* Let the main content use the available width. */
+    #mainContent {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}

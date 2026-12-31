@@ -11,6 +11,7 @@
     
     
     <link rel="stylesheet" href="Archive_files/main.css">
+    <link rel="stylesheet" href="Archive_files/mobile-nav.css">
     
     <style>
       .styled-containers-spaced p,
@@ -128,9 +129,20 @@
 
 
       
-        <!-- Left Side -->
         
-          <div id="navigationMenu">
+        <!-- Mobile Navigation Button -->
+        <button
+          id="mobileNavToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navigationMenu"
+        >
+          ☰ Pages
+        </button>
+
+        <!-- Left Side -->
+        <div id="navigationMenu">
+
             <!-- General -->
             <nav class="nav-categories" aria-label="Navigation Category: Main Content">
               <span class="navbar-titles">General</span>
@@ -475,5 +487,6 @@
     <script src="Wallpaper.js"></script>
     <script src="Mouse.js"></script>
     <script src="Soundfx.js"></script>
+    <script src="Archive_files/mobile-nav.js"></script>
 
 </body></html>
